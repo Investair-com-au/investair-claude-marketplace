@@ -11,7 +11,7 @@ description: >
   source-traceability, cross-section consistency, and disclaimer completeness
   — before handoff.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Initiation Report
@@ -47,7 +47,14 @@ a specific date — the tools default to the latest snapshot):
 - `list_announcements` (ticker) — recent announcements to source drilling
   results, catalysts, and metallurgy/technical updates from (prefer
   `short_preview`; use `get_announcement(feed_id)` only when one filing
-  needs the full long summary)
+  needs the full long summary, and `get_announcements_batch(feed_ids)` —
+  one call for up to 25 — when two or more do; never loop
+  `get_announcement`. If `paging.next_page` is set on either list, call
+  again with the same arguments and that `page`. A row with
+  `summary_available=false` has no Investair summary: say so and point to
+  the original announcement. The list is price-sensitive only by default
+  (see `scope_note`); pass `price_sensitive_only=false` when you also need
+  investor presentations or other non-price-sensitive items)
 - `get_substantial_holders` (ticker) — top holders, referenced in the capital
   structure section if notable. Flag any holder with
   `prime_broker_clause_detected: true` explicitly in that section, not as

@@ -10,7 +10,7 @@ Replaces the old ASX-wide morning brief. It is about the user's house stocks and
 - **Universe:** the confirmed house list **plus peers**. Peers come from `get_peers` for each house stock (union, de-duplicated, capped at about 40). Peer-only names are tagged "peer" in tables. If the user chose a sector with no house list, the sector is the house list.
 - **Investair data (previous trading day unless stated):**
   - price, volume and market cap from `ASX_Market.ASX_DailyMarketInformation`: close, day change, 7-day change from history, the day's volume against its norm; state the as-of date;
-  - `list_announcements` since the previous report (up to 10 tickers per call, price-sensitive flagged, never `include_body`);
+  - `list_announcements` since the previous report (up to 10 tickers per call, price-sensitive flagged, never `include_body`; follow `paging.next_page` when set);
   - capital raises in the universe since the previous report (`screen_capital_raises` or `list_capital_raises`), with discount and size as a percentage of market cap;
   - new substantial holder notices for the universe (batch tool; prime-broker or lending notices flagged separately);
   - funding-risk changes for the universe (runway newly under 2 quarters), on Mondays only;
@@ -26,7 +26,7 @@ Replaces the old ASX-wide morning brief. It is about the user's house stocks and
 
 ## Daily flash and weekly newsletter (dashboard 3)
 
-One dashboard, two outputs, for a sector, sub-industry or peer group (confirmed in setup; for a sector the group is built as in `report-catalogue.md` entry 8).
+One dashboard, two outputs, for a sector, sub-industry or peer group (confirmed in setup; for a sector the group is built as in `report-catalogue.md` entry 8). For a sector or sub-industry group, the flash's announcement check can be one `list_market_announcements` call (`sub_industry` or `sector`, `price_sensitive_only=true`) for the day.
 
 **Daily flash** (weekdays 7:30am) · chat · an alert, so it **stays silent** unless something clears the bar.
 - Bar: a price-sensitive announcement on any member; a raise or a filed Appendix 3B or cleansing notice; a new or ceasing substantial holder, or a 1%+ move that is not prime-broker or index noise; a member's runway newly under 2 quarters; a one-day move of 10%+ on unusual volume; or an announcement with read-across to the group (a large contract, M&A, a benchmark price, a regulatory decision).

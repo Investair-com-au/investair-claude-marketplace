@@ -282,7 +282,7 @@ async function runPipeline() {
       const [an, dl, hb] = await Promise.all([
         call("list_announcements", { tickers: L, days_back: 45, limit: 150, user_question: "Sweet spot pipeline: " + BROKER + " (raise check)" }, "announcements"),
         sql(`SELECT d.asx_code, COUNT(DISTINCT d.deal_id) AS deals, CAST(MAX(d.filing_date) AS CHAR) AS last_raise, GROUP_CONCAT(DISTINCT b.broker_canonical_name ORDER BY b.broker_canonical_name SEPARATOR ', ') AS brokers, SUM(b.broker_canonical_id = ${BID}) AS mine FROM Placement.deals_daily d LEFT JOIN Broker.deal_broker_map b ON b.deal_id = d.deal_id WHERE d.asx_code IN (${inList(L)}) AND d.filing_date >= DATE_SUB(CURDATE(), INTERVAL 18 MONTH) GROUP BY d.asx_code`, "raises and brokers"),
-        call("get_substantial_holders_batch", { tickers: L, days_back: 540, limit_per_ticker: 6, user_question: "Sweet spot pipeline: " + BROKER + " (holders)" }, "holders")]);
+        call("get_substantial_holders_batch", { view: "entities", tickers: L, days_back: 540, limit_per_ticker: 6, user_question: "Sweet spot pipeline: " + BROKER + " (holders)" }, "holders")]);
       R.annFail = !!(an.data && an.data.error);
       const anns = ((an.data && an.data.announcements) || []).map(x => ({ t: String(x.primary_stock || x.ticker || "").toUpperCase(), d: String(x.date || "").slice(0, 10), title: String(x.title || "") }));
       const deals = new Map(rows(dl).map(x => [String(x.asx_code).toUpperCase(), x])), hbt = (hb.data && hb.data.holders_by_ticker) || {};

@@ -6,7 +6,7 @@ description: >
   the raise radar" — and is invoked automatically by the plugin's weekly
   scheduled task. Produces a week-over-week funding-risk digest posted in chat.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Weekly Cash Runway / Funding Risk Screen ("Raise Radar")
@@ -27,9 +27,18 @@ for an on-demand run, use the user's actual request.
 Call `screen_funding_risk` (default top_n is fine; raise only if the user
 asks for a larger evidence set within the tool's cap).
 
-Use `summary` (new / continuing / dropped counts, as_of dates, truncated)
-and `ranked` directly. Follow `business_context` on the response for field
+Use `summary` (new / continuing / dropped counts, as_of dates, truncated,
+`out_of_cash_estimate_count`) and `ranked` directly. Rows with
+`out_of_cash_estimate: true` have a runway estimate of zero or below —
+the most urgent group, listed first. Follow `business_context` on the response for field
 meanings.
+
+Large answers come back in pages of whole rows. If
+`tool_response.paging.next_page` is set, call again with the same
+arguments and `page` set to that number until it is empty. The `summary`
+counts (and `summary.ranked_returned`) already cover every page;
+`paging.rows_on_page` is only the size of one page — never quote it as a
+total.
 
 ## 2. Catalyst context for NEW candidates only
 
@@ -40,20 +49,41 @@ still count in the headline and appear in a compact list.
 For those top-40 new tickers:
 
 - `list_announcements` with `tickers` batched ≤10 per call, `days_back=90`
-  (title + `short_preview` only — do not set `include_body=true`)
+  (title + `short_preview` only — do not set `include_body=true`). Follow
+  `paging.next_page` if it is set.
 - Only use forward-looking catalysts actually stated in announcements /
   `current_quarter_key_milestones` — never invent dates or events. If one
-  item needs the full long summary, call `get_announcement(feed_id)`.
+  item needs the full long summary, call `get_announcement(feed_id)`; for
+  two or more, call `get_announcements_batch(feed_ids)` once (up to 25 ids
+  per call) — never loop `get_announcement`.
+- A row with `summary_available=false` has no Investair summary: say so and
+  point to the original announcement rather than describing its content.
+
+### Milestones
+
+`current_quarter_key_milestones` is a one-line summary of the quarter's
+main announced milestone. Show it as given. When it is null, show the
+row's `milestone_note` instead (e.g. "No milestone announced this
+quarter.", "No milestone recorded for this quarter.", "Milestone text not
+available for this quarter.") — never write a milestone of your own, and
+never fill the gap from memory. When `milestone_cut=true` the text was cut
+short (it ends with …); keep the ellipsis and, if the milestone matters to
+the note, read the announcement rather than guessing the rest.
 
 ## 3. Present the digest
 
 Reply in chat (not a document):
 
 - Headline: new / continuing / dropped counts and as-of window
+- Lead with the out-of-cash group (`out_of_cash_estimate: true`): how many,
+  and each name with its last raise date. Say it is an estimate rolled
+  forward from the last quarterly, so a raise since then may not be in it
 - Note if `summary.truncated` is true
 - Tables or compact lists by status; broker_class as counts only (no
   broker-name recovery)
 - Short catalyst notes for the top-40 new set only
+- Milestone per company as set out under "Milestones" above (the
+  milestone, or its `milestone_note` when there is none)
 
 ## 4. Sources
 

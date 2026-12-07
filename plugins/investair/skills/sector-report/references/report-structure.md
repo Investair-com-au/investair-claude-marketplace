@@ -31,7 +31,8 @@ runway, sector/sub-theme breakdown of risk, and the specific at-risk names
 ## 4. Capital Markets Activity
 
 Recent raises across the universe from `screen_capital_raises` (filtered by
-sector where the universe maps cleanly to one): sizes, pricing,
+commodity / country for a commodity-geography universe, or by sector where
+the universe maps cleanly to one): sizes, pricing,
 discount-to-market, notable brokers if relevant. Frame as evidence of
 investor appetite (or lack of) for the sector right now.
 
@@ -74,7 +75,8 @@ common date and name the exceptions. Below the table:
 
 - **Universe definition** — how the company list was resolved (explicit
   list, peers of a named company, or a commodity/geography filter), in
-  plain words.
+  plain words. For a commodity filter, state the share threshold used (e.g.
+  "companies where gold is at least half of the project portfolio").
 - **Announcements relied on** — a numbered list, in order of first citation
   in the report, that the superscript numbers in the body point to.
   Entry formats: announcement — `N. [TICKER] — [date] — "[title]"`; raise

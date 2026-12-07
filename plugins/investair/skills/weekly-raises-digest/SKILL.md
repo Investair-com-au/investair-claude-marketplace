@@ -6,7 +6,7 @@ description: >
   week" — and is invoked automatically by the plugin's weekly scheduled
   task. Produces a concise digest of recent capital raises, posted in chat.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Weekly Capital Raises Digest
@@ -37,6 +37,20 @@ tool. If the digest should show broker involvement, follow up with
 `list_capital_raises` × `list_deal_brokers` company-by-company for this;
 that pattern is for peer-broker shortlists (`screen_peer_brokers` or the
 `peer-cash-comparison` skill), not this general digest.
+
+Large answers come back in pages of whole rows. If
+`tool_response.paging.next_page` is set, call again with the same
+arguments and `page` set to that number. `summary.deal_count` and
+`summary.sum_proceeds` already cover every page — never add pages
+together, and never quote `paging.rows_on_page` as the deal count.
+
+If the user asks for raises by one commodity or country (e.g. "gold
+raises this week", "Australian lithium raises"), pass `commodity` and/or
+`country` to `screen_capital_raises` in the same call — do not build a
+ticker list with `screen_companies` first. A company counts for a
+commodity when it is at least `min_commodity_share` of its project
+portfolio (default 0.5; use 0.25 for "significant exposure"); rows carry
+`commodity_share`. The scheduled digest stays market-wide (no filter).
 
 ## 2. Present the digest
 
