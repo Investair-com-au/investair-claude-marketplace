@@ -90,6 +90,10 @@ engine name.
   once.
 - A reply with no Investair figure or fact in it (a clarifying question, a
   setup step) needs no Sources list.
+- An announcement returned with `summary_available=false` has no Investair
+  summary. Cite it by ticker, date and title, say there is no summary, and
+  point the reader to the original on the ASX announcements page — never
+  describe its content from the title alone.
 
 ## Example
 

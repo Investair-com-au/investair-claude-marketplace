@@ -12,7 +12,7 @@ description: >
   timeline is either a calculated figure or sourced from an actual
   announcement — never an invented catalyst or date.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Peer Cash Runway Timeline
@@ -62,6 +62,9 @@ cost reduction, or asset sale changes it.
   up to 10 tickers per call — for a peer group larger than 9, split into
   consecutive batches of up to 10 tickers and merge the results; it is
   NOT a per-company loop like the old `get_market_snapshot` pattern).
+  Note: `list_announcements` returns price-sensitive announcements only by
+  default (see `scope_note`); pass `price_sensitive_only=false` when you also
+  need non-price-sensitive items such as investor presentations.
 - Scan `title`/`short_preview` for explicit forward-looking language only
   — e.g. "expected", "targeting", "planned for", "due in", "scheduled",
   "on track for" — naming a study (PFS/DFS/scoping/MRE update), drill
@@ -71,7 +74,13 @@ cost reduction, or asset sale changes it.
   catalyst that isn't named, and do not invent a date that isn't stated.
   Do **not** set `include_body=true` on this multi-ticker screen. If one
   announcement needs the full long summary, call `get_announcement`
-  with that row's `feed_id` after listing.
+  with that row's `feed_id` after listing; for two or more, call
+  `get_announcements_batch(feed_ids)` once (up to 25 ids per call) —
+  never loop `get_announcement`. If `paging.next_page` is set on a
+  response, call again with the same arguments and that `page` before
+  concluding a company has no catalyst. A row with
+  `summary_available=false` has no Investair summary — do not read a
+  catalyst into it; point to the original announcement instead.
 - If a company has no forward-looking announcement in the window, leave
   its row without a catalyst marker rather than guessing one. Cite the
   announcement date next to any catalyst you do use.

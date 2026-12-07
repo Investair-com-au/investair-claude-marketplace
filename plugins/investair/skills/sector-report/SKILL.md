@@ -10,7 +10,7 @@ description: >
   source-traceability, table integrity, and disclaimer completeness —
   before handoff.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Sector Report
@@ -39,15 +39,21 @@ different resolution mechanism — do not treat them as interchangeable:
 Côte d'Ivoire") — this is the case that needs real work, not just
 clarification. Resolve it like this:
 
-1. If you haven't already this session, call `describe_table` (using
-   `list_allowed_tables` first if you don't know the table name) to find
-   the sector/sub-industry/commodity/country classification columns —
-   likely a GICS sector/sub-industry field plus commodity and country on
-   the company or projects table.
-2. Run a bounded `run_readonly_sql` query filtered on those columns to get
-   the candidate ticker list for the requested commodity/geography. Keep
-   it a targeted filter, not an unscoped "give me everything" pull — that
-   violates the connector's own guardrails.
+1. Call `screen_companies` with no filters first if you need the real
+   `facets` (commodity, country, region, continent and lifecycle values with
+   company counts), then re-call it with the requested `commodity` /
+   `country` (or `region`, `lifecycle`). Do not discover classification
+   columns with `describe_table` or hand-write the equivalent
+   `run_readonly_sql` query. A company counts for a commodity when it is at
+   least `min_commodity_share` of its project portfolio (default 0.5 =
+   mainly that commodity; 0.25 = significant exposure; 0 = any project
+   mentions it) — say which threshold you used, and use each row's
+   `commodity_share` when explaining borderline names. The list is bounded
+   (`match_count` can exceed the rows returned).
+2. For the aggregate screens in step 2 you do not need this list first:
+   pass the same `commodity` / `country` straight to `screen_cashflow` and
+   `screen_capital_raises`, which resolve the whole group in one call (no
+   50-company cap).
 3. Supplement with `get_peers` seeded from 1-2 representative companies in that space (follow each response's `peer_source` / `business_context`). Union the results, dedupe.
 4. Show the resolved ticker list back to the user before pulling full
    market/cashflow snapshots for every company — confirm scope while it's
@@ -76,23 +82,58 @@ for market-wide risk framing):
 
 - `screen_cashflow` — funding-runway risk across the universe/sector; use
   its sector breakdown and bounded ranked list rather than re-deriving it
-  company-by-company
+  company-by-company. For a commodity / geography universe (path C), pass
+  `commodity` / `country` (and the same `min_commodity_share`) directly in
+  one call instead of building the list with `screen_companies` first. It
+  returns up to 250 companies (`top_n`) and says "Showing N of M" when the
+  list is cut — quote `match_count` as the total, never the rows shown.
 - `screen_capital_raises` — recent raise activity for the "recent capital
   markets activity" subsection. **Not `list_capital_raises`** — that tool
   requires a single ticker and cannot scan a universe; walking it
   company-by-company for a large universe is exactly the anti-pattern this
   connector's tools exist to avoid. Filter `screen_capital_raises` by
-  `sector` when the universe maps cleanly to one or two GICS sectors. If
+  `commodity` / `country` for a path C universe (same thresholds as above,
+  one call), or by `sector` when the universe maps cleanly to one or two
+  GICS sectors. If
   the universe was built from an explicit ticker list or peer-seeding that
   doesn't align to a clean sector filter, the screen's results may include
   companies outside the exact universe — cross-check the `ranked` list
   against your resolved ticker set, or fall back to per-company
   `list_capital_raises` only for the highest-materiality names (same
   restraint as the announcements rule below).
-- `list_announcements` per company only for the highest-materiality names
-  (do not pull a full announcement feed for every company in a large
-  universe; prefer `short_preview`, escalate with `get_announcement` only
-  when needed)
+- Sector newsflow: for a commodity / geography or sector universe, use
+  `list_market_announcements` (no ticker needed; `days_back` 1–7 from
+  `date`) with `commodity` / `country`, `sub_industry` (e.g. "Gold",
+  "Lithium", "Biotechnology") or `sector`, and `price_sensitive_only=true`
+  for the headline scan. It lists price-sensitive items first and returns
+  `total_matching` / `companies_matching` across every match. "Today" is
+  the Sydney date: if `day_in_progress=true` the day is still loading, so
+  say the counts are partial and name `last_complete_date`. Do not use
+  `run_readonly_sql` for this.
+- `list_announcements` (up to 10 tickers per call) only for the
+  highest-materiality names of an explicit or peer-seeded universe, or
+  for a longer window than 7 days (do not pull a full announcement feed
+  for every company in a large universe; prefer `short_preview`). To read
+  announcements in full, call `get_announcements_batch(feed_ids)` once for
+  up to 25 of them — never loop `get_announcement`. A row with
+  `summary_available=false` has no Investair summary: say so and point to
+  the original announcement.
+- Paging: `list_announcements`, `list_market_announcements`,
+  `get_announcements_batch`, `screen_cashflow` and `screen_capital_raises`
+  split large answers into pages of whole rows. When
+  `tool_response.paging.next_page` is set, call again with the same
+  arguments and that `page`. Summary totals (`match_count`, `deal_count`,
+  `total_matching`) cover every page; `paging.rows_on_page` does not.
+- Optional "minor and non-core assets" angle (mining universes): to show
+  who holds a small or non-core position in the commodity — possible
+  sellers of a minor asset, or names whose exposure is a sideline — run
+  `screen_companies` twice with the same `commodity` / `country`: once with
+  `project_role="non_core,satellite"` and once with
+  `max_commodity_share=0.25`, then merge and de-duplicate (about half of
+  projects carry no role tag, so neither call alone finds them all; names
+  in both lists are the clearest cases). Quote `role_projects` (e.g.
+  "Jaguar (non_core)") and `commodity_share` as the evidence, and frame it
+  as "holds a minor / non-core asset", never as "is selling".
 
 ## 3. Draft the report
 

@@ -12,8 +12,8 @@
     {
       "name": "investair",
       "source": "./plugins/investair",
-      "description": "Research workflows over Investair MCP: initiation, snapshots, sector reports, peer comparisons, Software & Services screens, multi-company director screens, investor targeting, weekly digests, guided Investair dashboards, and feedback. Skills call MCP tools.",
-      "version": "0.20.3",
+      "description": "Research workflows over Investair MCP: initiation, snapshots, sector reports, peer comparisons, Software & Services screens, multi-company director screens, sector holder flows, investor targeting, weekly digests, guided Investair dashboards, and feedback. Skills call MCP tools.",
+      "version": "0.21.0",
       "author": {
         "name": "Stuart Frith"
       },

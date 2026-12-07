@@ -7,7 +7,7 @@ description: >
   likely to be interested in a company, derived from substantial-holder
   (SSH) data across its peer group. Answers in chat with a ranked shortlist.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Institutional Investor Targeting List
@@ -35,13 +35,21 @@ Confirm the target ticker if ambiguous.
 
 - `get_substantial_holders_batch` with the target ticker + every peer
   ticker together (not a loop of `get_substantial_holders` per company —
-  one round-trip for the whole set). Use each holder's
-  `beneficial_owner_name`, not `party_name`, as the institution's identity
-  — the tool already resolves custodian/nominee holdings to the upstream
-  party behind them, so `party_name` alone would misidentify a custodian
-  as the holder for `holding_type='custodian'` rows. Check every entry
+  one round-trip for the whole set). Each row is already one holder
+  group (`holder`, e.g. BlackRock rather than its subsidiaries) from its
+  latest notice, with `voting_power_pct`, largest first; holders that have
+  ceased are left out. Custodian and nominee holdings are already resolved
+  to the party behind them. `also_named` lists other groups on a joint
+  notice — same stake, do not add it again. `same_stake_as` marks a holder
+  showing the same stake as another holder (e.g. a person and their family
+  trust) — treat the two as one stake. Leave out any row with
+  `issuer_own_interest: true` (the company's interest in its own shares —
+  not an investor). Check every entry
   in `holders_by_ticker` — `found: false` means no qualifying SSH
-  disclosure for that ticker, not an error.
+  disclosure for that ticker, not an error. A large peer group can come
+  back in pages of whole rows: if `tool_response.paging.next_page` is set,
+  call again with the same arguments and that `page`, and merge every page
+  before ranking — a holder missing from page 1 may be on page 2.
 - Watch for `prime_broker_clause_detected: true` on any holder row across
   the target or its peers — always surface it prominently in step 3
   (e.g. a note next to that institution's row), it's a meaningful signal
@@ -58,8 +66,9 @@ and never a raw internal field name, table name, or engine/tool label — and
 list the peer group tickers. Describe only the selection logic actually
 used; don't explain tiers that weren't used.
 
-Group rows by `beneficial_owner_name` (the resolved institution identity,
-not raw `party_name`). Identify institutions that hold one or more peers
+Match institutions across tickers by `holder` (names can differ slightly
+between notices, e.g. "BlackRock Inc." and "BlackRock, Inc." — treat them
+as one). Identify institutions that hold one or more peers
 but do **not** currently appear as a substantial holder of the target
 company. For each:
 
