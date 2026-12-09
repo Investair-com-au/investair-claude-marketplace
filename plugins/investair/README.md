@@ -35,6 +35,8 @@ The `initiation-report` and `sector-report` skills also use the built-in
 | `investor-targeting` | "institutional targeting list for [ticker]" | Chat reply (table) |
 | `weekly-runway-screen` | "run the runway screen" (also runs on schedule) | Chat reply |
 | `weekly-raises-digest` | "run the capital raises digest" (also runs on schedule) | Chat reply |
+| `investair-ground-rules` | Always on (helper, plus a session-start hook) | Every ASX question goes to Investair before the web; no investment advice or value judgments |
+| `source-citations` | Always on (helper, plus a session-start hook) | Numbered sources on every Investair-backed reply |
 | `log-feedback` | "/log-feedback …", "send feedback on the last answer" | Calls MCP `log_feedback` (email to Investair) |
 | `setup-scheduled-reports` | "set up the scheduled reports" (manual fallback — runs automatically via a hook on install) | Registers the two weekly digests in Cowork's own scheduler |
 | `dashboards-setup` | `/investair:dashboards-setup`, "set up my Investair dashboards" | Cowork only: guided setup of Investair-branded dashboards for your firm's house stocks or sector (Generative Company Page, Placement Prospect Pipeline, Standardised Reports; more on request) |

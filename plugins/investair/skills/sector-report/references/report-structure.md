@@ -4,6 +4,11 @@ Adapts the single-company initiation-report structure (see the
 `initiation-report` skill's `references/report-structure.md` for the full
 metric definitions and disclaimer text) to a multi-company universe.
 
+> **No advice.** The report describes; it never recommends. Do not call a
+> stock or sector cheap, expensive, undervalued, attractive or a buy, and give
+> no price target or rating. Express every valuation point as a comparison
+> with numbers. See the `investair-ground-rules` skill.
+
 ## Header block
 
 - Sector definition (commodity, geography, lifecycle scope) and as-at date
@@ -51,7 +56,8 @@ risks.
 ## 7. Closing View
 
 2-3 paragraphs: where the sector sits in its cycle, the primary
-opportunity, the primary risk. End with: "No investment recommendation is
+opportunity, the primary risk — described from the data, without saying
+which stocks are cheap, expensive or worth owning. End with: "No investment recommendation is
 made in this report. See disclaimer below."
 
 ## 8. Sources & Data References

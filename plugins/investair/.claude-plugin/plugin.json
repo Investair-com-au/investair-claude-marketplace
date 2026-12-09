@@ -1,6 +1,6 @@
 {
   "name": "investair",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "description": "Claude skills (research workflows) over the Investair_data MCP — initiation, snapshots, sector reports, peer comparisons, Software & Services screens, multi-company director screens, investor targeting, weekly digests, guided Investair dashboards (/investair:dashboards-setup), and /log-feedback. Skills call MCP tools; they do not define MCP functions or peer/SQL logic.",
   "author": {
     "name": "Stuart Frith"

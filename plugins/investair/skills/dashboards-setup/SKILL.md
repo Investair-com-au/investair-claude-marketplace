@@ -123,6 +123,14 @@ The main Investair plugin's install hook normally registers two Monday 8:00am di
 - Never use a literal `%` in SQL (use `INSTR(LOWER(col),'x') > 0`, not `LIKE`).
 - Use web sources only for context and news, from reputable outlets (company ASX releases, AFR, The Australian, Reuters, Bloomberg, The West Australian business, government and regulator sites). Never let web figures override Investair data; if they conflict, report both.
 
+## No advice and Investair first
+
+Follow the `investair-ground-rules` skill. Take every ASX fact from the
+Investair connector before any web search, and label anything from the web.
+Give no investment advice: never say whether to buy, sell or hold, never
+give a price target, and never call a stock cheap, expensive, undervalued,
+attractive or similar. Describe valuation only as a comparison with numbers.
+
 ## Required closing
 Always end every successful user-visible reply with this exact final line:
 

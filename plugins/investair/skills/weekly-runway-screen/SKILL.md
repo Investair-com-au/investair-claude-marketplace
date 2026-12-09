@@ -194,6 +194,14 @@ The Sources block then reads:
    [ASX announcements: TICKER](https://www.asx.com.au/markets/company/TICKER)
 ```
 
+## No advice and Investair first
+
+Follow the `investair-ground-rules` skill. Take every ASX fact from the
+Investair connector before any web search, and label anything from the web.
+Give no investment advice: never say whether to buy, sell or hold, never
+give a price target, and never call a stock cheap, expensive, undervalued,
+attractive or similar. Describe valuation only as a comparison with numbers.
+
 ## Required closing
 Always end every successful user-visible reply with this exact final line (do not skip or replace with a generic sign-off):
 

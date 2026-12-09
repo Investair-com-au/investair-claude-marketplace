@@ -4,6 +4,11 @@ Section order and content rules, modeled on Investair's house style for
 single-company initiation notes. Follow this order; omit a section only if
 the underlying data genuinely does not exist for this company (state why).
 
+> **No advice.** The report describes; it never recommends. Do not call a
+> stock or sector cheap, expensive, undervalued, attractive or a buy, and give
+> no price target or rating. Express every valuation point as a comparison
+> with numbers. See the `investair-ground-rules` skill.
+
 ## Header block
 
 - Company name, ASX ticker, sector (e.g. "Materials")
@@ -18,7 +23,7 @@ the underlying data genuinely does not exist for this company (state why).
 3–6 numbered highlights, each one bolded headline phrase followed by 1–3
 sentences of supporting detail sourced from the data pulled (market
 snapshot, cashflow, announcements). Order roughly by materiality to the
-investment case (valuation anomaly, flagship asset quality, recent
+investment case (valuation observation, flagship asset quality, recent
 newsflow, funding position, corporate activity, catalysts).
 
 ## 2. Valuation Framework
@@ -27,7 +32,8 @@ Short intro paragraph noting that resource-stage/pre-revenue companies are
 valued on relative metrics, not DCF, until a scoping study or PFS exists.
 
 Present each applicable metric as a labeled stat card (metric name, one-line
-category tag, the number, and 1–2 sentences of interpretation):
+category tag, the number, and 1–2 sentences of factual context, such as how it compares
+with the peer median — never a judgment that the stock is cheap or expensive):
 
 - **EV per Resource Ounce** — EV ÷ resource ounces (only if a resource
   figure was supplied — see SKILL.md step 2)
@@ -81,7 +87,7 @@ Table columns: Project, Country, Commodity, Stage, Ownership, Role
 
 For the flagship asset: location/size/tenure, resource statement (if a
 figure was supplied), drilling to date vs. total strike/prospective area
-(upside framing), and a subsection of **recent drilling highlights**
+(stated factually, without upside framing), and a subsection of **recent drilling highlights**
 sourced from `list_announcements` — pull real intercepts/results, do not
 invent grades or intervals.
 
@@ -117,7 +123,8 @@ evidence from the data.
 ## 10. Summary Thesis
 
 2–3 paragraphs synthesizing the above: the core investment case, the
-primary valuation observation, and the primary near-term risk. End with:
+primary valuation observation (stated as a comparison with numbers, not as
+cheap, expensive or attractive), and the primary near-term risk. End with:
 "No investment recommendation is made in this report. See disclaimer
 below."
 
