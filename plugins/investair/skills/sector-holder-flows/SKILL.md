@@ -91,3 +91,11 @@ Private individuals, family trusts and corporate/strategic holders are reported 
 6. Data flags with counts: lending notices excluded, direction mismatches, truncated annexures, unreliable attributions, unmapped institutional names, universe additions/omissions, any 50-row truncation.
 
 Offer to log data-quality issues via log_feedback rather than doing it unasked.
+
+## No advice and Investair first
+
+Follow the `investair-ground-rules` skill. Take every ASX fact from the
+Investair connector before any web search, and label anything from the web.
+Give no investment advice: never say whether to buy, sell or hold, never
+give a price target, and never call a stock cheap, expensive, undervalued,
+attractive or similar. Describe valuation only as a comparison with numbers.
