@@ -411,6 +411,7 @@ Artifact({
         server: "Investair_data",
         tools: ["get_market_snapshot", "get_cashflow_snapshot", "get_peers",
                 "get_substantial_holders", "get_substantial_holders_batch",
+                "get_holder_positions",
                 "list_announcements", "list_capital_raises", "list_deal_brokers",
                 "screen_peer_brokers", "get_company_projects", "run_readonly_sql"]
       }]

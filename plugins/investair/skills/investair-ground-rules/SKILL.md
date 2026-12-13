@@ -38,6 +38,19 @@ How to apply it:
    ask Investair to resolve the name first rather than searching the web.
 2. Answer from what Investair returns, cited as the `source-citations`
    skill sets out.
+   - "What did X say about Y" (water, offtake, permitting, a study
+     finding): call `list_announcements` with `content_contains` (or
+     `list_market_announcements` across the market). It searches Investair's
+     announcement summaries, not just titles, and returns the matching text.
+     Pass the user's word plus 2–4 variants in **one** call, comma-separated:
+     synonyms, UK/US spellings and word stems, e.g.
+     `"water, hydrogeolog, licence, license, permitting"` or
+     `"offtake, binding sales agreement, supply agreement"`. Skip terms that
+     match other topics ("hydro" finds hydrogen; "permit" finds "permitted").
+     Use `matched_terms` to say which wording each announcement used.
+     Only after that comes back empty say the point is "not stated in
+     Investair's summaries", which is not the same as "the company has not
+     disclosed it".
 3. Use a web search only:
    - for what Investair does not cover, such as macro news, commodity
      prices, overseas markets, or general background on an unlisted

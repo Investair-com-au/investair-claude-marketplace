@@ -4,12 +4,14 @@ description: >
   This skill should be used when the user asks which Software & Services or
   tech companies match a filter, such as "profitable software companies under
   A$100m", "software companies growing more than 25%", "mature vs early-stage
-  software", or "group software companies by customer type". It screens the
+  software", "group software companies by customer type", or a product theme
+  such as "which ASX cyber security companies are there", "listed payments
+  software companies" or "managed security services providers". It screens the
   Investair Software & Services book. It is not for peers of one company
   (use peer-cash-comparison / get_peers) and not for one company's full
   profile (use get_software_company_profile).
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Software & Services screen
@@ -54,6 +56,17 @@ They keep companies with at least `min_share` percent of estimated revenue
 in that category (default 50). Lower `min_share` only if the user asks for
 a smaller share.
 
+Product theme: `product_function`, a theme in plain words such as
+"cyber security", "managed security", "payments" or "devtools". It keeps
+companies with at least one product line of that kind, at any revenue
+share. Use it for "list the cyber security companies" style questions
+instead of free SQL or a list built from other tools. Pass the user's
+theme words as they gave them (no underscores needed). If the call
+returns nothing, try one broader word once ("security" for "cyber
+security"), then report what was found. If the tool has no
+`product_function` parameter on this connection, say the theme filter
+is not available yet and stop; do not reconstruct it.
+
 Numeric filters, in AUD or percent as the tool defines them:
 `min_market_cap_aud`, `max_market_cap_aud`, `min_revenue_growth_pct`,
 `max_revenue_growth_pct`, `min_ebitda_margin_pct`. Use these for thresholds
@@ -86,6 +99,10 @@ Follow the tool's caveats. In particular:
 - For a name list, show ticker, company name, and the figures that answered
   the filter (market cap, growth, margin, stage). Do not dump every field.
 - State `matched_count` against `universe_count`.
+- For a `product_function` theme, say the list covers Investair's Software
+  & Services book (about 100 companies), so other listed companies in that
+  theme may exist outside it. Never call the list "all ASX" companies in
+  the theme.
 
 ## 3. Sources
 
