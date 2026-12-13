@@ -13,7 +13,7 @@ capabilities: {
   mcp: { servers: [{ server: "<Investair connector display name>",
                      tools: ["resolve_company","check_listing_status","get_market_snapshot",
                              "get_cashflow_snapshot","get_peers","get_substantial_holders",
-                             "get_substantial_holders_batch","list_announcements",
+                             "get_substantial_holders_batch","get_holder_positions","list_announcements",
                              "list_capital_raises","get_company_projects","screen_peer_brokers","run_readonly_sql"] }] },
   sample: {},
   downloads: true

@@ -40,7 +40,15 @@ Confirm the target ticker if ambiguous.
   latest notice, with `voting_power_pct`, largest first; holders that have
   ceased are left out. Custodian and nominee holdings are already resolved
   to the party behind them. `also_named` lists other groups on a joint
-  notice — same stake, do not add it again. `same_stake_as` marks a holder
+  notice — same stake, do not add it again. `named_on_notice` lists
+  parties only named on that holder's notice (stock-lending
+  counterparties, client funds) — they are not co-holders; never give
+  them that holder's stake. `associated_with` marks a holder whose
+  interest is already inside another holder's figure (e.g. Morgan Stanley
+  inside MUFG; the other row has `includes_associate`) — never add the
+  two, say the larger figure includes the other. `units_unclear: true`
+  means the stored figure was a share count, not a percentage — say the
+  stake is unclear rather than quoting a number. `same_stake_as` marks a holder
   showing the same stake as another holder (e.g. a person and their family
   trust) — treat the two as one stake. Leave out any row with
   `issuer_own_interest: true` (the company's interest in its own shares —
@@ -50,6 +58,13 @@ Confirm the target ticker if ambiguous.
   back in pages of whole rows: if `tool_response.paging.next_page` is set,
   call again with the same arguments and that `page`, and merge every page
   before ranking — a holder missing from page 1 may be on page 2.
+- To see everything one shortlisted institution holds across the ASX
+  (its other positions, recent buys and sells), call
+  `get_holder_positions(holder="<name>")` — `view="transactions"` for its
+  recent notices. One call per institution, only for the few that matter;
+  never loop it over the whole list. Rows carry a `role`: only
+  `role: holder` stakes are the institution's own (`joint_holder` is a
+  group's combined stake, `named_on_other_notice` is another party's).
 - Watch for `prime_broker_clause_detected: true` on any holder row across
   the target or its peers — always surface it prominently in step 3
   (e.g. a note next to that institution's row), it's a meaningful signal
